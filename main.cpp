@@ -2,6 +2,7 @@
 #include <vector>
 #include <list>
 #include <deque>
+#include <memory_resource>
 
 #include "vector.hpp"
 #include "alloc_tracker.hpp"
@@ -52,6 +53,19 @@ static void BM_Build_MyVector(benchmark::State& s) {
 }
 BENCHMARK(BM_Build_MyVector);
 
+static void BM_Build_PmrVector(benchmark::State& s) {
+    auto base = make_base();
+    PmrArena a;
+    for (auto _ : s) {
+        a.mono.release();
+        ScopedAllocTracking t;
+        std::pmr::vector<Value> c(base.begin(), base.end(), &a.mono);
+        benchmark::DoNotOptimize(c);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Build_PmrVector);
+
 static void BM_InsertMid_Vector(benchmark::State& s) {
     auto base = make_base();
     for (auto _ : s) {
@@ -101,3 +115,17 @@ static void BM_InsertMid_MyVector(benchmark::State& s) {
     }
 }
 BENCHMARK(BM_InsertMid_MyVector);
+
+static void BM_InsertMid_PmrVector(benchmark::State& s) {
+    auto base = make_base();
+    PmrArena a;
+    for (auto _ : s) {
+        a.mono.release();
+        ScopedAllocTracking t;
+        std::pmr::vector<Value> c(base.begin(), base.end(), &a.mono);
+        c.insert(c.begin() + c.size() / 2, 12345);
+        benchmark::DoNotOptimize(c);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_InsertMid_PmrVector);

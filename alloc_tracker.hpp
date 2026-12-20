@@ -1,10 +1,11 @@
 #pragma once
-
-#pragma once
 #include <atomic>
 #include <cstdint>
 #include <cstdlib>
 #include <new>
+#include <memory>
+#include <memory_resource>
+#include <cstddef>  
 #include <benchmark/benchmark.h>
 
 struct AllocStats {
@@ -59,3 +60,11 @@ inline void show_counters(benchmark::State& s, const ScopedAllocTracking& t) {
     s.counters["bytes"] = double(t.total_bytes());
     s.counters["avg_block"] = t.avg_block();
 }
+
+struct PmrArena {
+    static constexpr std::size_t buf_size = 8 * 1024 * 1024;   // 8 Mbyte
+    std::unique_ptr<std::byte[]> buf{new std::byte[buf_size]};
+    std::pmr::monotonic_buffer_resource mono{buf.get(), buf_size};
+
+    void release() { mono.release(); }
+};
