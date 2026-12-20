@@ -151,6 +151,16 @@ public:
         throw std::out_of_range("The index is outside the allowable range");
     }
 
+    T& back() {
+        if (empty()) throw std::out_of_range("Vector is empty");
+        return data_[sz - 1];
+    }
+
+    const T& back() const {
+        if (empty()) throw std::out_of_range("Vector is empty");
+        return data_[sz - 1];
+    }
+
     void shrink_to_fit() {
         if (cap == sz) return;              // уже точный размер
         if (sz == 0) {                      // пустой — освобождаем всё

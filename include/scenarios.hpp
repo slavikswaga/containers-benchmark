@@ -14,3 +14,10 @@ inline std::vector<Value> make_base(std::size_t n = 100000) {
     for (auto& x : v) x = static_cast<Value>(std::rand() % 100000);
     return v;
 }
+
+inline std::vector<Value> make_keys(std::size_t n = 1000) {
+    std::srand(7);
+    std::vector<Value> k(n);
+    for (auto& x : k) x = static_cast<Value>(std::rand() % 100000);
+    return k;
+}
