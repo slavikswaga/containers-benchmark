@@ -28,8 +28,8 @@
 
 ## Сборка
 
-- cd build
-- cmake --build .
+- cmake -B build
+- cmake --build build
 
 ## Запуск
 - bm_test.exe --benchmark_time_unit=ms 
@@ -46,8 +46,8 @@
 
 ## Запуск с сохранением в json
 - mkdir results
-bm_test.exe --benchmark_repetitions=5 ^
-            --benchmark_report_aggregates_only=true ^
-            --benchmark_format=json ^
-            --benchmark_time_unit=ms ^
-            --benchmark_out=results/bench.json
+- bm_test.exe --benchmark_repetitions=5 ^
+             --benchmark_report_aggregates_only=true ^
+             --benchmark_format=json ^
+             --benchmark_time_unit=ms ^
+             --benchmark_out=results/bench.json
