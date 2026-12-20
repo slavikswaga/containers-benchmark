@@ -77,6 +77,7 @@ static void BM_Build_MyVector(benchmark::State& s) {
     for (auto _ : s) {
         ScopedAllocTracking t;
         Vector<Value> c;
+        c.reserve(base.size());
         for (auto x : base) c.push_back(x);
         benchmark::DoNotOptimize(c);
         show_counters(s, t);
@@ -177,6 +178,7 @@ static void BM_InsertMid_MyVector(benchmark::State& s) {
     for (auto _ : s) {
         ScopedAllocTracking t;
         Vector<Value> c;
+        c.reserve(base.size());
         for (auto x : base) c.push_back(x);
         c.insert(c.size() / 2, 12345);
         benchmark::DoNotOptimize(c);
@@ -386,6 +388,7 @@ static void BM_EnemyPool_MyVector(benchmark::State& s) {
     for (auto _ : s) {
         ScopedAllocTracking t;
         Vector<Value> pool;
+        pool.reserve(base.size());
         for (auto x : base) pool.push_back(x);
         for (int i = 0; i < 1000; ++i) {
             pool.insert(pool.size() / 2, 1);
