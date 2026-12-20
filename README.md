@@ -28,24 +28,24 @@
 
 ## Сборка
 
-cd build
-cmake --build .
+- cd build
+- cmake --build .
 
 ## Запуск
-bm_test.exe --benchmark_time_unit=ms 
+- bm_test.exe --benchmark_time_unit=ms 
 
 ## Запуск отдельных сценариев
-bm_test.exe --benchmark_filter=Build_ --benchmark_time_unit=ms
-bm_test.exe --benchmark_filter=InsertMid_ --benchmark_time_unit=ms
-bm_test.exe --benchmark_filter=Find_ --benchmark_time_unit=ms
-bm_test.exe --benchmark_filter=Particles_ --benchmark_time_unit=ms
-bm_test.exe --benchmark_filter=EnemyPool_ --benchmark_time_unit=ms
+- bm_test.exe --benchmark_filter=Build_ --benchmark_time_unit=ms
+- bm_test.exe --benchmark_filter=InsertMid_ --benchmark_time_unit=ms
+- bm_test.exe --benchmark_filter=Find_ --benchmark_time_unit=ms
+- bm_test.exe --benchmark_filter=Particles_ --benchmark_time_unit=ms
+- bm_test.exe --benchmark_filter=EnemyPool_ --benchmark_time_unit=ms
 
 ## Список всех бенчмарков
-bm_test.exe --benchmark_list_tests
+- bm_test.exe --benchmark_list_tests
 
 ## Запуск с сохранением в json
-mkdir results
+- mkdir results
 bm_test.exe --benchmark_repetitions=5 ^
             --benchmark_report_aggregates_only=true ^
             --benchmark_format=json ^
