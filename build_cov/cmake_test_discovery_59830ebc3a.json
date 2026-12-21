@@ -1,0 +1,330 @@
+{
+  "tests": 48,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "VectorCtor",
+      "tests": 5,
+      "testsuite": [
+        {
+          "name": "Default",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 11
+        },
+        {
+          "name": "Sized",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 18
+        },
+        {
+          "name": "MoveCtor",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 24
+        },
+        {
+          "name": "MoveAssign",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 33
+        },
+        {
+          "name": "MoveAssignSelf",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "name": "VectorReserve",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Increase",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 49
+        },
+        {
+          "name": "NoOp",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "name": "VectorPushBack",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "name": "VectorPopBack",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 74
+        },
+        {
+          "name": "Empty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "name": "VectorInsert",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "AtEnd",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 87
+        },
+        {
+          "name": "Middle",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 95
+        },
+        {
+          "name": "OutOfRange",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "name": "VectorErase",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Middle",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 112
+        },
+        {
+          "name": "OutOfRange",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "name": "VectorIndex",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "ConstAndNonConst",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "name": "VectorAt",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Ok",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 138
+        },
+        {
+          "name": "OutOfRange",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "name": "VectorBack",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 151
+        },
+        {
+          "name": "Empty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "name": "VectorShrink",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "Normal",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 165
+        },
+        {
+          "name": "Empty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 175
+        },
+        {
+          "name": "NoOpWhenExact",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "name": "VectorIter",
+      "tests": 5,
+      "testsuite": [
+        {
+          "name": "BeginEnd",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 194
+        },
+        {
+          "name": "ConstBeginEnd",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 203
+        },
+        {
+          "name": "Operators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 212
+        },
+        {
+          "name": "ConstIterOperators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 240
+        },
+        {
+          "name": "Constness",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "name": "VectorSwap",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 274
+        }
+      ]
+    },
+    {
+      "name": "ListTest",
+      "tests": 11,
+      "testsuite": [
+        {
+          "name": "EmptyAndSize",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 284
+        },
+        {
+          "name": "FrontBackThrowOnEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 298
+        },
+        {
+          "name": "PushFrontBackAndFrontBack",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 306
+        },
+        {
+          "name": "PopFrontBack",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 324
+        },
+        {
+          "name": "GetAtAndSubscript",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 349
+        },
+        {
+          "name": "Insert",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 369
+        },
+        {
+          "name": "Erase",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 392
+        },
+        {
+          "name": "Clear",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 416
+        },
+        {
+          "name": "Iterators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 435
+        },
+        {
+          "name": "ConstIterators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 462
+        },
+        {
+          "name": "CopyConstructor",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 487
+        }
+      ]
+    },
+    {
+      "name": "HashMapTest",
+      "tests": 8,
+      "testsuite": [
+        {
+          "name": "EmptyAndSize",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 505
+        },
+        {
+          "name": "InsertAndFind",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 519
+        },
+        {
+          "name": "InsertExistingKeyDoesNotOverwrite",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 540
+        },
+        {
+          "name": "AtThrowsOnMissingKey",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 551
+        },
+        {
+          "name": "Count",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 562
+        },
+        {
+          "name": "Erase",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 573
+        },
+        {
+          "name": "LoadFactorAndMaxLoadFactor",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 592
+        },
+        {
+          "name": "ReserveAndRehash",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 611
+        }
+      ]
+    }
+  ]
+}
