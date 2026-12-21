@@ -5,6 +5,7 @@
 #include <map>
 #include <unordered_map>
 #include <memory_resource>
+#include <algorithm>
 #include <boost/container/flat_map.hpp>
 
 #include "list.hpp"
@@ -320,6 +321,95 @@ static void BM_Find_FlatMap(benchmark::State& s) {
 }
 BENCHMARK(BM_Find_FlatMap);
 
+static void BM_Find_Vector(benchmark::State& s) {
+    auto base = make_base();
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            if (std::find(base.begin(), base.end(), k) != base.end()) ++hits;
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_Vector);
+
+static void BM_Find_List(benchmark::State& s) {
+    auto base = make_base();
+    std::list<Value> c(base.begin(), base.end());
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            if (std::find(c.begin(), c.end(), k) != c.end()) ++hits;
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_List);
+
+static void BM_Find_Deque(benchmark::State& s) {
+    auto base = make_base();
+    std::deque<Value> c(base.begin(), base.end());
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            if (std::find(c.begin(), c.end(), k) != c.end()) ++hits;
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_Deque);
+
+static void BM_Find_MyVector(benchmark::State& s) {
+    auto base = make_base();
+    Vector<Value> c;
+    c.reserve(base.size());
+    for (auto x : base) c.push_back(x);
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            if (std::find(c.begin(), c.end(), k) != c.end()) ++hits;
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_MyVector);
+
+static void BM_Find_MyList(benchmark::State& s) {
+    auto base = make_base();
+    DoubleLinkedList<Value> c;
+    for (auto x : base) c.push_back(x);
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            for (auto it = c.begin(); it != c.end(); ++it) {
+                if (*it == k) { ++hits; break; }
+            }
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_MyList);
+
+static void BM_Find_PmrVector(benchmark::State& s) {
+    auto base = make_base();
+    PmrArena a;
+    std::pmr::vector<Value> c(base.begin(), base.end(), &a.mono);
+    auto keys = make_keys();
+    for (auto _ : s) {
+        std::size_t hits = 0;
+        for (auto k : keys) {
+            if (std::find(c.begin(), c.end(), k) != c.end()) ++hits;
+        }
+        benchmark::DoNotOptimize(hits);
+    }
+}
+BENCHMARK(BM_Find_PmrVector);
+
 // СЦЕНАРИЙ 4: Particles (append + swap-erase)
 
 static void BM_Particles_Vector(benchmark::State& s) {
@@ -386,6 +476,98 @@ static void BM_Particles_MyVector(benchmark::State& s) {
 }
 BENCHMARK(BM_Particles_MyVector);
 
+static void BM_Particles_List(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::list<Value> parts;
+        for (std::size_t i = 0; i < 100000; ++i) parts.push_back(i);
+        for (auto it = parts.begin(); it != parts.end();) {
+            if (*it % 2 == 0) it = parts.erase(it);
+            else ++it;
+        }
+        benchmark::DoNotOptimize(parts);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_List);
+
+static void BM_Particles_MyList(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        DoubleLinkedList<Value> parts;
+        for (std::size_t i = 0; i < 100000; ++i) parts.push_back(i);
+        for (std::size_t i = 0; i < parts.size();) {
+            if (parts[i] % 2 == 0) {
+                parts.erase(i);
+            } else {
+                ++i;
+            }
+        }
+        benchmark::DoNotOptimize(parts);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_MyList);
+
+static void BM_Particles_Map(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::map<Value, Value> m;
+        for (std::size_t i = 0; i < 100000; ++i) m.emplace(i, i);
+        for (auto it = m.begin(); it != m.end();) {
+            if (it->first % 2 == 0) it = m.erase(it);
+            else ++it;
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_Map);
+
+static void BM_Particles_UnorderedMap(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::unordered_map<Value, Value> m;
+        for (std::size_t i = 0; i < 100000; ++i) m.emplace(i, i);
+        for (auto it = m.begin(); it != m.end();) {
+            if (it->first % 2 == 0) it = m.erase(it);
+            else ++it;
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_UnorderedMap);
+
+static void BM_Particles_FlatMap(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        boost::container::flat_map<Value, Value> m;
+        for (std::size_t i = 0; i < 100000; ++i) m.emplace(i, i);
+        for (auto it = m.begin(); it != m.end();) {
+            if (it->first % 2 == 0) it = m.erase(it);
+            else ++it;
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_FlatMap);
+
+static void BM_Particles_MyHashMap(benchmark::State& s) {
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        Hash_map<Value, Value> m;
+        for (std::size_t i = 0; i < 100000; ++i) m.insert(i, i);
+        for (std::size_t i = 0; i < 100000; ++i) {
+            if (i % 2 == 0) m.erase(i);
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_Particles_MyHashMap);
+
 // СЦЕНАРИЙ 5: EnemyPool (1000 insert/erase в середине)
 
 static void BM_EnemyPool_List(benchmark::State& s) {
@@ -440,7 +622,7 @@ static void BM_EnemyPool_MyVector(benchmark::State& s) {
     for (auto _ : s) {
         ScopedAllocTracking t;
         Vector<Value> pool;
-        pool.reserve(base.size());
+        pool.reserve(base.size() + 1000);
         for (auto x : base) pool.push_back(x);
         for (int i = 0; i < 1000; ++i) {
             pool.insert(pool.size() / 2, 1);
