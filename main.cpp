@@ -590,7 +590,9 @@ static void BM_EnemyPool_Vector(benchmark::State& s) {
     auto base = make_base();
     for (auto _ : s) {
         ScopedAllocTracking t;
-        std::vector<Value> pool(base.begin(), base.end());
+        std::vector<Value> pool;
+        pool.reserve(base.size() + 1000);
+        for (auto x : base) pool.push_back(x);
         for (int i = 0; i < 1000; ++i) {
             pool.insert(pool.begin() + pool.size() / 2, 1);
             pool.erase(pool.begin() + pool.size() / 2);
@@ -665,3 +667,67 @@ static void BM_EnemyPool_PmrVector(benchmark::State& s) {
     }
 }
 BENCHMARK(BM_EnemyPool_PmrVector);
+
+static void BM_EnemyPool_Map(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        for (int i = 0; i < 1000; ++i) {
+            m.emplace(100000 + i, 1);
+            m.erase(100000 + i);
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_EnemyPool_Map);
+
+static void BM_EnemyPool_UnorderedMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::unordered_map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        for (int i = 0; i < 1000; ++i) {
+            m.emplace(100000 + i, 1);
+            m.erase(100000 + i);
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_EnemyPool_UnorderedMap);
+
+static void BM_EnemyPool_FlatMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        boost::container::flat_map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        for (int i = 0; i < 1000; ++i) {
+            m.emplace(100000 + i, 1);
+            m.erase(100000 + i);
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_EnemyPool_FlatMap);
+
+static void BM_EnemyPool_MyHashMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        Hash_map<Value, Value> m;
+        for (auto x : base) m.insert(x, x);
+        for (int i = 0; i < 1000; ++i) {
+            m.insert(100000 + i, 1);
+            m.erase(100000 + i);
+        }
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_EnemyPool_MyHashMap);
