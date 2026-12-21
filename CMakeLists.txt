@@ -52,7 +52,10 @@ target_include_directories(tests PRIVATE
     include
     ${CMAKE_CURRENT_SOURCE_DIR}/boost
 )
-target_link_libraries(tests PRIVATE gtest_main)
+target_link_libraries(tests PRIVATE
+    gtest_main
+    benchmark::benchmark
+)
 target_compile_features(tests PRIVATE cxx_std_20)
 
 include(GoogleTest)

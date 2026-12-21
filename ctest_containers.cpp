@@ -1,6 +1,8 @@
 #include "vector.hpp"
 #include "list.hpp"
 #include "hash_map.hpp"
+#include "alloc_tracker.hpp"
+#include "scenarios.hpp"
 
 #include <gtest/gtest.h>
 #include <algorithm>
@@ -502,6 +504,128 @@ TEST(ListTest, CopyConstructor)
     EXPECT_EQ(b.front(), 100);
 }
 
+TEST(ListTest, MoveCtor) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    DoubleLinkedList<int> b(std::move(a));
+    EXPECT_EQ(b.size(), 2u);
+    EXPECT_EQ(b.front(), 1);
+    EXPECT_EQ(a.size(), 0u);
+}
+
+TEST(ListTest, MoveAssign) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    DoubleLinkedList<int> b;
+    b.push_back(2);
+    b = std::move(a);
+    EXPECT_EQ(b.size(), 1u);
+    EXPECT_EQ(b.front(), 1);
+    EXPECT_EQ(a.size(), 0u);
+}
+
+TEST(ListTest, MoveAssignSelf) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a = std::move(a);
+    EXPECT_EQ(a.size(), 1u);
+}
+
+TEST(ListTest, ConstFrontBack) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    const auto& ca = a;
+    EXPECT_EQ(ca.front(), 1);
+    EXPECT_EQ(ca.back(), 2);
+}
+
+TEST(ListTest, NonConstFrontBack) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    a.front() = 10;
+    a.back() = 20;
+    EXPECT_EQ(a.front(), 10);
+    EXPECT_EQ(a.back(), 20);
+}
+
+TEST(ListTest, Swap) {
+    DoubleLinkedList<int> a, b;
+    a.push_back(1);
+    b.push_back(2);
+    a.swap(b);
+    EXPECT_EQ(a.front(), 2);
+    EXPECT_EQ(b.front(), 1);
+}
+
+TEST(ListTest, PushPopEmpty) {
+    DoubleLinkedList<int> a;
+    EXPECT_NO_THROW(a.pop_front());
+    EXPECT_NO_THROW(a.pop_back());
+    EXPECT_TRUE(a.empty());
+    a.push_back(1);
+    a.pop_front();
+    EXPECT_TRUE(a.empty());
+    a.push_front(2);
+    a.pop_back();
+    EXPECT_TRUE(a.empty());
+}
+
+TEST(ListTest, GetAtOutOfRange) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    EXPECT_THROW(a.getAt(1), std::out_of_range);
+    EXPECT_THROW(a[1], std::out_of_range);
+}
+
+TEST(ListTest, ConstIterOperators) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    const auto& ca = a;
+    auto it = ca.cbegin();
+    EXPECT_EQ(*it, 1);
+    auto it2 = it++;
+    EXPECT_EQ(*it2, 1);
+    EXPECT_EQ(*it, 2);
+    auto it3 = it--;
+    EXPECT_EQ(*it3, 2);
+    EXPECT_EQ(*it, 1);
+    ++it;
+    ++it;
+    EXPECT_EQ(it, ca.cend());
+}
+
+TEST(ListTest, EraseOutOfRange) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    EXPECT_THROW(a.erase(5), std::out_of_range);
+}
+
+TEST(ListTest, InsertAtFrontBack) {
+    DoubleLinkedList<int> a;
+    a.insert(0, 1);
+    EXPECT_EQ(a.front(), 1);
+    a.insert(1, 2);
+    EXPECT_EQ(a.back(), 2);
+    a.insert(0, 0);
+    EXPECT_EQ(a.front(), 0);
+    EXPECT_EQ(a.size(), 3u);
+}
+
+TEST(ListTest, ClearThenReuse) {
+    DoubleLinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    a.clear();
+    EXPECT_TRUE(a.empty());
+    a.push_front(3);
+    EXPECT_EQ(a.front(), 3);
+    EXPECT_EQ(a.size(), 1u);
+}
+
 TEST(HashMapTest, EmptyAndSize)
 {
     Hash_map<int, int> map;
@@ -626,4 +750,174 @@ TEST(HashMapTest, ReserveAndRehash)
     EXPECT_EQ(map.bucket_count(), 64u);
     EXPECT_EQ(map.at(1), 10);
     EXPECT_EQ(map.at(2), 20);
+}
+
+TEST(HashMapTest, OperatorBracket) {
+    Hash_map<int, int> map;
+    map[1] = 10;
+    map[2] = 20;
+    EXPECT_EQ(map[1], 10);
+    EXPECT_EQ(map[2], 20);
+    EXPECT_EQ(map.size(), 2u);
+
+    map[1] = 100;
+    EXPECT_EQ(map[1], 100);
+    EXPECT_EQ(map.size(), 2u);
+}
+
+TEST(HashMapTest, FindConst) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    const auto& cmap = map;
+    auto it = cmap.find(1);
+    ASSERT_NE(it, cmap.end());
+    EXPECT_EQ(it->first, 1);
+    EXPECT_EQ(it->second, 10);
+    EXPECT_EQ(cmap.find(2), cmap.end());
+}
+
+TEST(HashMapTest, AtConst) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    const auto& cmap = map;
+    EXPECT_EQ(cmap.at(1), 10);
+    EXPECT_THROW(cmap.at(2), std::out_of_range);
+}
+
+TEST(HashMapTest, Iterators) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    map.insert(2, 20);
+    int sum = 0;
+    for (auto it = map.begin(); it != map.end(); ++it) {
+        sum += it->second;
+    }
+    EXPECT_EQ(sum, 30);
+
+    const auto& cmap = map;
+    int sum2 = 0;
+    for (auto it = cmap.cbegin(); it != cmap.cend(); ++it) {
+        sum2 += it->second;
+    }
+    EXPECT_EQ(sum2, 30);
+}
+
+TEST(HashMapTest, CopyAndMove) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    map.insert(2, 20);
+
+    Hash_map<int, int> copy(map);
+    EXPECT_EQ(copy.size(), 2u);
+    EXPECT_EQ(copy.at(1), 10);
+
+    Hash_map<int, int> moved(std::move(copy));
+    EXPECT_EQ(moved.size(), 2u);
+    EXPECT_EQ(moved.at(2), 20);
+
+    Hash_map<int, int> assigned;
+    assigned = map;
+    EXPECT_EQ(assigned.size(), 2u);
+
+    Hash_map<int, int> moveAssigned;
+    moveAssigned = std::move(assigned);
+    EXPECT_EQ(moveAssigned.size(), 2u);
+}
+
+TEST(HashMapTest, SelfAssignment) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    map = map;
+    EXPECT_EQ(map.size(), 1u);
+    map = std::move(map);
+    EXPECT_EQ(map.size(), 1u);
+}
+
+TEST(HashMapTest, Swap) {
+    Hash_map<int, int> a, b;
+    a.insert(1, 10);
+    b.insert(2, 20);
+    a.swap(b);
+    EXPECT_EQ(a.at(2), 20);
+    EXPECT_EQ(b.at(1), 10);
+}
+
+TEST(HashMapTest, RehashZero) {
+    Hash_map<int, int> map;
+    map.rehash(0);
+    EXPECT_EQ(map.bucket_count(), 1u);
+}
+
+TEST(HashMapTest, ReserveZero) {
+    Hash_map<int, int> map;
+    map.reserve(0);
+    EXPECT_GE(map.bucket_count(), 1u);
+}
+
+TEST(HashMapTest, EraseMissingOnEmpty) {
+    Hash_map<int, int> map;
+    EXPECT_FALSE(map.erase(1));
+}
+
+TEST(HashMapTest, FindOnEmpty) {
+    Hash_map<int, int> map;
+    EXPECT_EQ(map.find(1), map.end());
+    const auto& cmap = map;
+    EXPECT_EQ(cmap.find(1), cmap.end());
+}
+
+TEST(HashMapTest, CountOnEmpty) {
+    Hash_map<int, int> map;
+    EXPECT_EQ(map.count(1), 0u);
+}
+
+TEST(HashMapTest, AtOnEmpty) {
+    Hash_map<int, int> map;
+    EXPECT_THROW(map.at(1), std::out_of_range);
+    const auto& cmap = map;
+    EXPECT_THROW(cmap.at(1), std::out_of_range);
+}
+
+TEST(HashMapTest, IteratorIncrementPost) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    map.insert(2, 20);
+    auto it = map.begin();
+    auto it2 = it++;
+    EXPECT_NE(it, it2);
+}
+
+TEST(HashMapTest, ConstIteratorIncrementPost) {
+    Hash_map<int, int> map;
+    map.insert(1, 10);
+    map.insert(2, 20);
+    const auto& cmap = map;
+    auto it = cmap.cbegin();
+    auto it2 = it++;
+    EXPECT_NE(it, it2);
+}
+
+TEST(AllocTracker, Basic) {
+    ScopedAllocTracking t;
+    int* p = new int(42);
+    delete p;
+    EXPECT_GE(t.allocs(), 1u);
+    EXPECT_GE(t.total_bytes(), sizeof(int));
+    EXPECT_GT(t.avg_block(), 0.0);
+}
+
+TEST(AllocTracker, PmrArena) {
+    PmrArena a;
+    a.release();
+    EXPECT_EQ(PmrArena::buf_size, 8u * 1024 * 1024);
+}
+
+TEST(Scenarios, MakeBase) {
+    auto v = make_base(100);
+    EXPECT_EQ(v.size(), 100u);
+}
+
+TEST(Scenarios, MakeKeys) {
+    auto k = make_keys(10);
+    EXPECT_EQ(k.size(), 10u);
 }

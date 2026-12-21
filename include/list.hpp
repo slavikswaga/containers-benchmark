@@ -48,7 +48,8 @@ class DoubleLinkedList
         tail(std::move(other.tail)),
         size_(other.size_)
     {
-        other.clear();
+        other.tail = nullptr;
+        other.size_ = 0;
     }
 
     DoubleLinkedList& operator=(DoubleLinkedList&& other){
@@ -203,6 +204,7 @@ class DoubleLinkedList
     }
 
     void clear(){
+        if(!head) return;
         while(head->next.get() != tail){ // итеративное удаление вместо рекурсии
             head->next = std::move(head->next->next);
         }

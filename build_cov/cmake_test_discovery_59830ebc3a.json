@@ -1,5 +1,5 @@
 {
-  "tests": 48,
+  "tests": 79,
   "name": "AllTests",
   "testsuites": [
     {
@@ -9,27 +9,27 @@
         {
           "name": "Default",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 11
+          "line": 13
         },
         {
           "name": "Sized",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 18
+          "line": 20
         },
         {
           "name": "MoveCtor",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 24
+          "line": 26
         },
         {
           "name": "MoveAssign",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 33
+          "line": 35
         },
         {
           "name": "MoveAssignSelf",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 42
+          "line": 44
         }
       ]
     },
@@ -40,12 +40,12 @@
         {
           "name": "Increase",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 49
+          "line": 51
         },
         {
           "name": "NoOp",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -56,7 +56,7 @@
         {
           "name": "Basic",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 64
+          "line": 66
         }
       ]
     },
@@ -67,12 +67,12 @@
         {
           "name": "Basic",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 74
+          "line": 76
         },
         {
           "name": "Empty",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 82
+          "line": 84
         }
       ]
     },
@@ -83,17 +83,17 @@
         {
           "name": "AtEnd",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 87
+          "line": 89
         },
         {
           "name": "Middle",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 95
+          "line": 97
         },
         {
           "name": "OutOfRange",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 106
+          "line": 108
         }
       ]
     },
@@ -104,12 +104,12 @@
         {
           "name": "Middle",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 112
+          "line": 114
         },
         {
           "name": "OutOfRange",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 123
+          "line": 125
         }
       ]
     },
@@ -120,7 +120,7 @@
         {
           "name": "ConstAndNonConst",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 129
+          "line": 131
         }
       ]
     },
@@ -131,12 +131,12 @@
         {
           "name": "Ok",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 138
+          "line": 140
         },
         {
           "name": "OutOfRange",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 146
+          "line": 148
         }
       ]
     },
@@ -147,12 +147,12 @@
         {
           "name": "Basic",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 151
+          "line": 153
         },
         {
           "name": "Empty",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 160
+          "line": 162
         }
       ]
     },
@@ -163,17 +163,17 @@
         {
           "name": "Normal",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 165
+          "line": 167
         },
         {
           "name": "Empty",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 175
+          "line": 177
         },
         {
           "name": "NoOpWhenExact",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 184
+          "line": 186
         }
       ]
     },
@@ -184,27 +184,27 @@
         {
           "name": "BeginEnd",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 194
+          "line": 196
         },
         {
           "name": "ConstBeginEnd",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 203
+          "line": 205
         },
         {
           "name": "Operators",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 212
+          "line": 214
         },
         {
           "name": "ConstIterOperators",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 240
+          "line": 242
         },
         {
           "name": "Constness",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 266
+          "line": 268
         }
       ]
     },
@@ -215,114 +215,281 @@
         {
           "name": "Basic",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 274
+          "line": 276
         }
       ]
     },
     {
       "name": "ListTest",
-      "tests": 11,
+      "tests": 23,
       "testsuite": [
         {
           "name": "EmptyAndSize",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 284
+          "line": 286
         },
         {
           "name": "FrontBackThrowOnEmpty",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 298
+          "line": 300
         },
         {
           "name": "PushFrontBackAndFrontBack",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 306
+          "line": 308
         },
         {
           "name": "PopFrontBack",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 324
+          "line": 326
         },
         {
           "name": "GetAtAndSubscript",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 349
+          "line": 351
         },
         {
           "name": "Insert",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 369
+          "line": 371
         },
         {
           "name": "Erase",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 392
+          "line": 394
         },
         {
           "name": "Clear",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 416
+          "line": 418
         },
         {
           "name": "Iterators",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 435
+          "line": 437
         },
         {
           "name": "ConstIterators",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 462
+          "line": 464
         },
         {
           "name": "CopyConstructor",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 487
+          "line": 489
+        },
+        {
+          "name": "MoveCtor",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 507
+        },
+        {
+          "name": "MoveAssign",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 517
+        },
+        {
+          "name": "MoveAssignSelf",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 528
+        },
+        {
+          "name": "ConstFrontBack",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 535
+        },
+        {
+          "name": "NonConstFrontBack",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 544
+        },
+        {
+          "name": "Swap",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 554
+        },
+        {
+          "name": "PushPopEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 563
+        },
+        {
+          "name": "GetAtOutOfRange",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 576
+        },
+        {
+          "name": "ConstIterOperators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 583
+        },
+        {
+          "name": "EraseOutOfRange",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 601
+        },
+        {
+          "name": "InsertAtFrontBack",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 607
+        },
+        {
+          "name": "ClearThenReuse",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 618
         }
       ]
     },
     {
       "name": "HashMapTest",
-      "tests": 8,
+      "tests": 23,
       "testsuite": [
         {
           "name": "EmptyAndSize",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 505
+          "line": 629
         },
         {
           "name": "InsertAndFind",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 519
+          "line": 643
         },
         {
           "name": "InsertExistingKeyDoesNotOverwrite",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 540
+          "line": 664
         },
         {
           "name": "AtThrowsOnMissingKey",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 551
+          "line": 675
         },
         {
           "name": "Count",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 562
+          "line": 686
         },
         {
           "name": "Erase",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 573
+          "line": 697
         },
         {
           "name": "LoadFactorAndMaxLoadFactor",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 592
+          "line": 716
         },
         {
           "name": "ReserveAndRehash",
           "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
-          "line": 611
+          "line": 735
+        },
+        {
+          "name": "OperatorBracket",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 755
+        },
+        {
+          "name": "FindConst",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 768
+        },
+        {
+          "name": "AtConst",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 779
+        },
+        {
+          "name": "Iterators",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 787
+        },
+        {
+          "name": "CopyAndMove",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 805
+        },
+        {
+          "name": "SelfAssignment",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 827
+        },
+        {
+          "name": "Swap",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 836
+        },
+        {
+          "name": "RehashZero",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 845
+        },
+        {
+          "name": "ReserveZero",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 851
+        },
+        {
+          "name": "EraseMissingOnEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 857
+        },
+        {
+          "name": "FindOnEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 862
+        },
+        {
+          "name": "CountOnEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 869
+        },
+        {
+          "name": "AtOnEmpty",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 874
+        },
+        {
+          "name": "IteratorIncrementPost",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 881
+        },
+        {
+          "name": "ConstIteratorIncrementPost",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 890
+        }
+      ]
+    },
+    {
+      "name": "AllocTracker",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 900
+        },
+        {
+          "name": "PmrArena",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 909
+        }
+      ]
+    },
+    {
+      "name": "Scenarios",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "MakeBase",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 915
+        },
+        {
+          "name": "MakeKeys",
+          "file": "C:\/Users\/user\/Desktop\/dev_sem3\/containers\/ctest_containers.cpp",
+          "line": 920
         }
       ]
     }
