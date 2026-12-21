@@ -23,9 +23,7 @@ set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 
 FetchContent_MakeAvailable(googlebenchmark)
 
-add_executable(bm_test main.cpp
-    scenarios.hpp
-    alloc_tracker.hpp)
+add_executable(bm_test main.cpp)
 target_include_directories(bm_test PRIVATE include)
 target_link_libraries(bm_test PRIVATE
     benchmark::benchmark

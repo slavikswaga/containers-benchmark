@@ -17,7 +17,7 @@
 
 static void BM_Build_Vector(benchmark::State& s) {
     auto base = make_base();
-    for (auto _ : s) {
+    for (auto _ : s) { // цикл Google Benchmark
         ScopedAllocTracking t;
         std::vector<Value> c(base.begin(), base.end());
         benchmark::DoNotOptimize(c);
@@ -134,7 +134,7 @@ static void BM_Build_FlatMap(benchmark::State& s) {
 }
 BENCHMARK(BM_Build_FlatMap);
 
-// СЦЕНАРИЙ 2: InsertMid (вставка в середину)
+// СЦЕНАРИЙ 2: InsertMid (вставка в середину) и InsertKey (вставка нового ключа)
 
 static void BM_InsertMid_Vector(benchmark::State& s) {
     auto base = make_base();
@@ -213,6 +213,58 @@ static void BM_InsertMid_PmrVector(benchmark::State& s) {
     }
 }
 BENCHMARK(BM_InsertMid_PmrVector);
+
+static void BM_InsertKey_Map(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        m.emplace(100001, 1);
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_InsertKey_Map);
+
+static void BM_InsertKey_UnorderedMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        std::unordered_map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        m.emplace(100001, 1);
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_InsertKey_UnorderedMap);
+
+static void BM_InsertKey_FlatMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        boost::container::flat_map<Value, Value> m;
+        for (auto x : base) m.emplace(x, x);
+        m.emplace(100001, 1);
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_InsertKey_FlatMap);
+
+static void BM_InsertKey_MyHashMap(benchmark::State& s) {
+    auto base = make_base();
+    for (auto _ : s) {
+        ScopedAllocTracking t;
+        Hash_map<Value, Value> m;
+        for (auto x : base) m.insert(x, x);
+        m.insert(100001, 1);
+        benchmark::DoNotOptimize(m);
+        show_counters(s, t);
+    }
+}
+BENCHMARK(BM_InsertKey_MyHashMap);
 
 // СЦЕНАРИЙ 3: Find (1000 поисковых запросов)
 
