@@ -910,7 +910,7 @@ TEST(AllocTracker, Basic) {
 TEST(AllocTracker, PmrArena) {
     PmrArena a;
     a.release();
-    EXPECT_EQ(PmrArena::buf_size, 8u * 1024 * 1024);
+    EXPECT_EQ(PmrArena::buf_size, 4u * 1024 * 1024);
 }
 
 TEST(Scenarios, MakeBase) {
