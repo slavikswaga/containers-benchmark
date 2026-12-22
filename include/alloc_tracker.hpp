@@ -61,7 +61,7 @@ inline void show_counters(benchmark::State& s, const ScopedAllocTracking& t) {
 }
 
 struct PmrArena {
-    static constexpr std::size_t buf_size = 8 * 1024 * 1024;
+    static constexpr std::size_t buf_size = 4 * 1024 * 1024;
     std::unique_ptr<std::byte[]> buf{new std::byte[buf_size]};
     std::pmr::monotonic_buffer_resource mono{buf.get(), buf_size};
 

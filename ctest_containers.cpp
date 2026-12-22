@@ -899,7 +899,8 @@ TEST(HashMapTest, ConstIteratorIncrementPost) {
 
 TEST(AllocTracker, Basic) {
     ScopedAllocTracking t;
-    int* p = new int(42);
+    int* volatile p = new int(42);
+    benchmark::DoNotOptimize(p);
     delete p;
     EXPECT_GE(t.allocs(), 1u);
     EXPECT_GE(t.total_bytes(), sizeof(int));
